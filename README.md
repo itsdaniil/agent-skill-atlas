@@ -1,6 +1,6 @@
 # Skill Atlas
 
-Skill Atlas shows which AI agent skills you have installed. It can also count skill use from your local session logs.
+Skill Atlas is a local dashboard for installed AI agent skills. Browse your skills, see where they are installed, and check how often you use them.
 
 ## Run it
 
@@ -13,6 +13,8 @@ python3 serve.py
 On Windows, use `py -3 serve.py`. Open <http://127.0.0.1:4737/> in a current browser. Press `Ctrl+C` in the terminal to stop. If the port is busy, add `--port 4738` and open the address printed in the terminal.
 
 No Python packages, account, or internet connection are required.
+
+Use **Find skill** or press `Ctrl+K` (`⌘K` on macOS) to search. Select a skill to see its details. Select **Refresh** to scan again.
 
 ## What it reads
 
@@ -42,7 +44,7 @@ Each skill counts once per session. If you call a skill and the agent also loads
 
 The app only listens on `127.0.0.1`. It does not run skills, change your skills or logs, send telemetry, or write a report to disk.
 
-With `--usage`, it reads prompts and tool calls to detect skill use. The browser receives skill names, descriptions, store names, and usage counts and dates. It does not receive prompts, tool arguments, project names, or session IDs.
+The dashboard displays your skills' paths relative to your home folder. With `--usage`, it reads prompts and tool calls to detect skill use. The browser receives usage counts, dates, and anonymous labels such as `Project 1`. It does not receive raw prompts, tool arguments, project names, or session IDs.
 
 Keep the dashboard local. Do not forward its port or put it behind a public proxy.
 
@@ -52,4 +54,4 @@ Run `python3 -m unittest discover` from this folder. The tests use generated fix
 
 ## License
 
-[MIT](LICENSE)
+Skill Atlas uses the [MIT license](LICENSE). See [third-party licenses and sources](vendor/ATTRIBUTION.txt) for the bundled UI and fonts.

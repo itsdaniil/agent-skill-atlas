@@ -13,9 +13,21 @@ ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/app.js": ("app.js", "text/javascript; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
+    "/vendor/ui-sdk.js": ("vendor/ui-sdk.js", "text/javascript; charset=utf-8"),
+    "/vendor/ui-sdk.css": ("vendor/ui-sdk.css", "text/css; charset=utf-8"),
+    "/vendor/fonts.css": ("vendor/fonts.css", "text/css; charset=utf-8"),
 }
+for font in (
+    "ibm-plex-mono-400", "ibm-plex-mono-500", "ibm-plex-sans",
+    "instrument-serif-400", "instrument-serif-400-italic",
+):
+    for subset in ("latin", "latin-ext"):
+        name = f"vendor/fonts/{font}-{subset}.woff2"
+        ASSETS[f"/{name}"] = (name, "font/woff2")
+
 CSP = (
     "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
+    "style-src-attr 'unsafe-inline'; font-src 'self'; img-src data:; "
     "base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 )
 

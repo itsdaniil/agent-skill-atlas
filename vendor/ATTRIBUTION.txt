@@ -1,0 +1,94 @@
+UI SDK Web and Core 0.1.0-beta.24
+==================================
+Copyright 2026 Vercel, Inc. Apache License 2.0; see ui-sdk-LICENSE.txt.
+Source: https://github.com/vercel-labs/ui/tree/8285d3442736d1a6d26a31c2f34d5672a5e254be
+Web release: https://registry.npmjs.org/@ui-sdk/web/-/web-0.1.0-beta.24.tgz
+npm integrity: sha512-xP2LkmX+xFFJ/RutTKvtl5lVGIDo/EVg9Jtt2xpGakeiwk2iGJPwic2YWf8ZpTlSfQnKUvf1jeEs6gRPTuAmAA==
+The Web release's browser assets already bundle the corresponding Core code.
+Core release: https://registry.npmjs.org/@ui-sdk/core/-/core-0.1.0-beta.24.tgz
+npm integrity: sha512-TuWtM1As1YzkciHUqEgdNho7KbhPYa23LDHAHZTc+Yo+epnKhEYP9EHJxHJaBc0DNqzkAueF+cnNnWSebCIKTQ==
+The two releases ship the same LICENSE, without a separate NOTICE or extra
+third-party license files.
+
+ui-sdk.css is the unmodified browser/web.css from the Web tarball.
+SHA-256: 18f0abd4364ea9754037359fd82cc5ee4112ead685943a87d4a468dc95c65205
+ui-sdk.js re-bundles the official browser JavaScript without the CDN autoloader.
+SHA-256: 318662224139dbc437a445f6c620cd16da875786a6de0b5d19a541d9a77dd5ec
+
+To reproduce the bundle, copy the tarball's browser/ directory next to entry.js
+outside the extracted package directory. Its package.json sideEffects metadata
+covers npm entries, not the browser artifacts, whose registration is a side effect.
+Use this entry (toggle.js registers both toggle and toggle group):
+
+  import './browser/web/button.js';
+  import './browser/web/dialog.js';
+  import './browser/web/command.js';
+  import './browser/web/segmented-control.js';
+  import './browser/web/select.js';
+  import './browser/web/toggle.js';
+  import './browser/web/input.js';
+  import './browser/web/drawer.js';
+  import './browser/web/tooltip.js';
+  export { toast } from './browser/web/toast.js';
+
+Build with esbuild 0.28.2 (vendoring only, not shipped):
+
+  esbuild entry.js --bundle --format=esm --platform=browser --target=es2022 \
+    --minify --legal-comments=inline \
+    --banner:js='/*! @ui-sdk/web 0.1.0-beta.24 browser assets, re-bundled for Skill Atlas. Apache-2.0; see ui-sdk-LICENSE.txt. */' \
+    --outfile=ui-sdk.js
+
+Fonts
+=====
+IBM Plex Mono 2.3 and IBM Plex Sans 3.201: SIL Open Font License 1.1;
+see fonts/ibm-plex-OFL.txt. https://github.com/IBM/plex
+Instrument Serif 1.000: SIL Open Font License 1.1;
+see fonts/instrument-serif-OFL.txt. https://github.com/Instrument/instrument-serif
+License copies: https://github.com/google/fonts/tree/0971bed9ebd93c249db44ee5a31ec097da47fe24/ofl
+
+Fonts are unmodified WOFF2 binaries from the original Google Fonts stylesheet.
+fonts.css includes the Latin and Latin Extended faces (other scripts use the
+app's font fallbacks). The URLs were changed to relative paths, retaining the
+upstream Unicode ranges, font-display, style and weight declarations. The same
+IBM Plex Sans variable font files serve 400, 500 and 600.
+Stylesheet: https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap
+
+fonts/ibm-plex-mono-400-latin-ext.woff2
+  https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1iEq131nj-otFQ.woff2
+  SHA-256 e2318e4993a9cd4a2aad0eb1798c41d8bddec6ee7850f627e44653c15712a2b6
+
+fonts/ibm-plex-mono-400-latin.woff2
+  https://fonts.gstatic.com/s/ibmplexmono/v23/-F63fjptAgt5VM-kVkqdyU8n1i8q131nj-o.woff2
+  SHA-256 52de70091213c9eab340e2a7ac59e7b6b2b94e089bf69ef38479b22cfde4274c
+
+fonts/ibm-plex-mono-500-latin-ext.woff2
+  https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwl5FgsAXHNlYzg.woff2
+  SHA-256 ded8ac6ac2369f6cdc3b8f55b172e02bfcd3ab6b92744e40b477e2a978db03c2
+
+fonts/ibm-plex-mono-500-latin.woff2
+  https://fonts.gstatic.com/s/ibmplexmono/v23/-F6qfjptAgt5VM-kVkqdyU8n3twJwlBFgsAXHNk.woff2
+  SHA-256 f17f51948d10b67d907393ccbac551912f2c2bd2c5af19be3aabe2f456f8fe54
+
+fonts/ibm-plex-sans-latin-ext.woff2
+  https://fonts.gstatic.com/s/ibmplexsans/v23/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxQKYbSB4ZhRNU.woff2
+  SHA-256 ae1d854fefa1167a79071f1afe01d4d51b60c5840c1be36dd74bd5fe7375b405
+
+fonts/ibm-plex-sans-latin.woff2
+  https://fonts.gstatic.com/s/ibmplexsans/v23/zYXzKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1syxeKYbSB4Zh.woff2
+  SHA-256 056e4e2459f57a0033c8c9c844ff19d6e42ac8602027803d4345823bcc939818
+
+fonts/instrument-serif-400-italic-latin-ext.woff2
+  https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjgn7Motmp5r61.woff2
+  SHA-256 a04fc7ed18a8037149ce0bfda58076709d8e0840e136ed00abbdc196b7992443
+
+fonts/instrument-serif-400-italic-latin.woff2
+  https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7Motmp5g.woff2
+  SHA-256 6ee678c33f388dd7ba59700ebea635deb98821baafd817b09891f7927177f702
+
+fonts/instrument-serif-400-latin-ext.woff2
+  https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zsTjnTLgNuZ5w.woff2
+  SHA-256 a8c4bd7cd7073180e740d2d83a616b5cb0845579b73207eeafeae8532e70c901
+
+fonts/instrument-serif-400-latin.woff2
+  https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjnTLgNs.woff2
+  SHA-256 60c06664b5a95c7de6cc3e00d1f9034d78bd1e40b564016b241674449a067d4d
