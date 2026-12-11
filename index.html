@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local dashboard for installed agent skills and optional usage history.">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1ea">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141311">
+  <title>Skill Atlas</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <a class="skip-link" href="#main">Skip to dashboard</a>
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Local dashboard</p>
+        <h1>Skill <em>Atlas</em></h1>
+        <p class="muted">Browse installed skills and, when enabled, see how often they run.</p>
+      </div>
+      <button class="button" type="button" id="refresh">Refresh</button>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <p class="load-status" id="load-status" role="status"></p>
+      <noscript><p>Enable JavaScript to load the local skill inventory.</p></noscript>
+      <div id="dashboard" hidden>
+        <p class="mode-note" id="inventory-mode" hidden><strong>Inventory only</strong> · Usage data is turned off.</p>
+        <dl class="stats" aria-label="Snapshot summary">
+          <div><dt>Installed skills</dt><dd id="installed-count"></dd></div>
+          <div><dt>Stores with skills</dt><dd id="store-count"></dd></div>
+          <div id="session-stat" hidden><dt>Sessions scanned</dt><dd id="session-count"></dd></div>
+        </dl>
+
+        <section id="usage" aria-labelledby="usage-heading" hidden>
+          <div class="section-head">
+            <h2 id="usage-heading">Usage</h2>
+            <p class="result" id="usage-count" role="status"></p>
+          </div>
+          <div class="filters usage-filters">
+            <div class="field">
+              <label for="agent">Agent</label>
+              <select id="agent" autocomplete="off">
+                <option value="">All agents</option>
+                <option value="claude">Claude</option>
+                <option value="codex">Codex</option>
+                <option value="cursor">Cursor</option>
+                <option value="pi">Pi</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="from-date">From date</label>
+              <input type="date" id="from-date" autocomplete="off" aria-describedby="date-hint date-error">
+            </div>
+            <div class="field">
+              <label for="to-date">To date</label>
+              <input type="date" id="to-date" autocomplete="off" aria-describedby="date-hint date-error">
+            </div>
+          </div>
+          <p class="hint" id="date-hint">Dates are inclusive. Leave both blank to include uses without a date.</p>
+          <p class="error" id="date-error" role="status"></p>
+
+          <div class="usage-grid" id="usage-charts">
+            <section class="panel" aria-labelledby="most-used-heading">
+              <h3 id="most-used-heading">Most used</h3>
+              <p class="hint">Select a skill to see its details.</p>
+              <p class="empty" id="most-used-empty" hidden></p>
+              <ol class="ranking" id="most-used"></ol>
+            </section>
+            <section class="panel" aria-labelledby="weekly-heading">
+              <h3 id="weekly-heading">Weekly activity</h3>
+              <p class="hint">Up to 12 weeks ending with the latest matching dated use. Weeks start on Monday.</p>
+              <p class="empty" id="weekly-empty" hidden></p>
+              <div id="weekly-activity" hidden>
+                <div aria-hidden="true">
+                  <p class="axis" id="weekly-scale"></p>
+                  <svg id="weekly-bars" preserveAspectRatio="none" focusable="false"></svg>
+                  <div class="axis axis-dates" id="weekly-dates"></div>
+                </div>
+                <details>
+                  <summary>Weekly counts</summary>
+                  <dl class="weekly-counts" id="weekly-counts"></dl>
+                </details>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="inventory" aria-labelledby="inventory-heading">
+          <div class="section-head">
+            <h2 id="inventory-heading">All skills</h2>
+            <p class="result" id="skill-results" role="status"></p>
+          </div>
+          <div class="filters inventory-filters">
+            <div class="field">
+              <label for="skill-search">Search skills</label>
+              <input type="search" id="skill-search" placeholder="Name or description" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="store">Store</label>
+              <select id="store" autocomplete="off">
+                <option value="">All stores</option>
+                <option value="agents">Shared agent skills</option>
+                <option value="claude">Claude</option>
+                <option value="codex">Codex</option>
+                <option value="cursor">Cursor</option>
+                <option value="pi">Pi</option>
+                <option value="pi-agent">Pi Agent</option>
+                <option value="gemini">Gemini</option>
+              </select>
+            </div>
+          </div>
+          <div class="catalog">
+            <ul id="skill-list" class="skill-list"></ul>
+            <button class="button more" type="button" id="show-more" hidden>Show more skills</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="skill-details" aria-labelledby="skill-title">
+    <div class="dialog-head">
+      <div>
+        <p class="eyebrow">Skill details</p>
+        <h2 id="skill-title"></h2>
+      </div>
+      <button class="button" type="button" id="close-details" autofocus>Close</button>
+    </div>
+    <p class="detail-description" id="skill-description"></p>
+    <h3>Installed in</h3>
+    <p id="skill-stores"></p>
+    <section class="detail-usage" id="skill-usage" aria-labelledby="skill-usage-heading" hidden>
+      <h3 id="skill-usage-heading">Usage with current filters</h3>
+      <p class="muted" id="skill-usage-empty" hidden></p>
+      <dl class="detail-counts" id="skill-usage-counts" hidden>
+        <div><dt>Manual uses</dt><dd id="skill-manual"></dd></div>
+        <div><dt>Automatic uses</dt><dd id="skill-automatic"></dd></div>
+        <div><dt>Last dated use</dt><dd id="skill-last-used"></dd></div>
+      </dl>
+    </section>
+  </dialog>
+</body>
+</html>
