@@ -2,6 +2,8 @@
 
 Skill Atlas is a local dashboard for installed AI agent skills. Browse your skills, see where they are installed, and check how often you use them.
 
+![Skill Atlas dashboard with sample data, showing installed skills, usage charts, and the searchable skill list](dashboard.png)
+
 ## Run it
 
 Install Python 3.10 or later. Open a terminal in this folder and run:
